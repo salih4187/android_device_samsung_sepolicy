@@ -1,0 +1,85 @@
+type persist_file, file_type;
+
+# Exynos Data Files
+#type vendor_data_file, file_type, data_file_type;
+type vendor_gps_file, file_type, data_file_type;
+type vendor_cbd_boot_file, file_type, data_file_type;
+type vendor_camera_data_file, file_type, data_file_type;
+type vendor_gk_data_file, file_type, data_file_type;
+type vendor_media_data_file, file_type, data_file_type;
+type vendor_npu_data_file, file_type, data_file_type;
+
+# Exynos Log Files
+type vendor_log_file, file_type, data_file_type;
+type vendor_abox_log_file, file_type, data_file_type;
+type vendor_gps_log_file, file_type, data_file_type;
+type vendor_cbd_log_file, file_type, data_file_type;
+type vendor_telephony_log_file, file_type, data_file_type;
+type vendor_vcd_log_file, file_type, data_file_type;
+type vendor_wlbtd_log_file, file_type, data_file_type;
+type vendor_wlbt_log_file, file_type, data_file_type;
+type vendor_chub_log_file, file_type, data_file_type;
+
+# eden gpu file
+type data_eden_gpu_file, file_type, data_file_type;
+type vendor_eden_gpu_vendor_file, file_type, vendor_file_type;
+# app data files
+type vendor_test_data_file, file_type, data_file_type;
+type vendor_telephony_data_file, file_type, data_file_type;
+type vendor_ims_data_file, file_type, data_file_type;
+type vendor_misc_data_file, file_type, data_file_type;
+
+# Exynos debugfs
+type vendor_abox_debugfs, fs_type, debugfs_type;
+type vendor_ion_debugfs, fs_type, debugfs_type;
+type vendor_mali_debugfs, fs_type, debugfs_type;
+type vendor_wlbtd_debugfs, fs_type, debugfs_type;
+
+# Exynos Firmware
+type vendor_fw_file, vendor_file_type, file_type;
+type vendor_npu_firmware_file, vendor_file_type, file_type;
+
+# CBD Sysfs
+type cbd_sysfs, fs_type, sysfs_type;
+
+# Exynos sysfs
+type sysfs_vendor_display, fs_type, sysfs_type;
+type sysfs_vendor_uartcon, fs_type, sysfs_type;
+type sysfs_vendor_chub, fs_type, sysfs_type;
+
+# DRM files
+type mediadrm_vendor_data_file, file_type, data_file_type;
+
+### slsi wlbt udilog
+type vendor_wlbt_build, proc_type;
+### slsi wlbt udilog
+
+### slsi wlbt btlog
+type vendor_wlbt_sysfs_scsc_reset_all_droplevels_to, fs_type, sysfs_type;
+type vendor_wlbt_sysfs_scsc_droplevel_mlme, fs_type, sysfs_type;
+type vendor_wlbt_sysfs_scsc_droplevel_mx_fw, fs_type, sysfs_type;
+type vendor_wlbt_sysfs_scsc_redirect_to_printk_droplvl, fs_type, sysfs_type;
+type vendor_wlbt_sysfs_scsc_droplevel_udi, fs_type, sysfs_type;
+type vendor_wlbt_sysfs_scsc_droplevel_fw_test, fs_type, sysfs_type;
+type vendor_wlbt_sysfs_scsc_droplevel_bt_h4, fs_type, sysfs_type;
+type vendor_wlbt_sysfs_mxlog_filter, fs_type, sysfs_type;
+### slsi wlbt btlog
+
+### camera flash sysfs
+type sysfs_camera_flash_file, fs_type, sysfs_type;
+### camera flash sysfs
+
+type vendor_sensor_sysfs, fs_type, sysfs_type;
+
+type sysfs_npu_version, fs_type, sysfs_type;
+
+# Epic file
+type epicd_socket, file_type, mlstrustedobject;
+type pm_qos_file, dev_type;
+type ems_file, fs_type, sysfs_type;
+
+# Exynos Sysfs
+type xlat_sysfs, fs_type, sysfs_type;
+
+# unknown files: The files that the usage is not confirmed.
+type sysfs_dumpstate_unknown, fs_type, sysfs_type;

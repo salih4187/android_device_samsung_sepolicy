@@ -1,0 +1,14 @@
+#============= platform_app ==============
+get_prop(platform_app, vendor_ro_config_default_prop);
+#set_prop(platform_app, vendor_ro_config_default_prop);
+
+get_prop(platform_app, exported_system_radio_prop);
+set_prop(platform_app, exported_system_radio_prop);
+
+allow platform_app vendor_telephony_data_file:dir getattr;
+allow platform_app vendor_ro_config_default_prop:file read;
+allow platform_app hal_exynos_rild_hwservice:hwservice_manager find;
+allow platform_app rild:binder { call transfer };
+allow platform_app vendor_fm_device:chr_file { read ioctl open };
+allow platform_app vendor_wlbt_log_file:dir getattr;
+allow platform_app system_app_data_file:dir getattr;

@@ -1,0 +1,1 @@
+allow clatd xlat_sysfs:file { open write read };

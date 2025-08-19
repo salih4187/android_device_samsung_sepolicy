@@ -1,0 +1,11 @@
+allow mediacodec vendor_m2m1shot_device:chr_file rw_file_perms;
+allow mediacodec sysfs:file r_file_perms;
+allow mediacodec system_file:dir r_dir_perms;
+allow mediacodec system_server:fifo_file { write append };
+
+typeattribute mediacodec hal_power_client;
+allow mediacodec hal_power_hwservice:hwservice_manager find;
+allow mediacodec hal_power_default:binder call;
+
+allow mediacodec vendor_media_data_file:dir { search create write add_name open };
+allow mediacodec vendor_media_data_file:file { create write open };

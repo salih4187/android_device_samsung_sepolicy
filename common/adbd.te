@@ -1,0 +1,2 @@
+# change adbd permission for CtsDevicePolicyManagerTestCases
+allow adbd vendor_configs_file:file r_file_perms;

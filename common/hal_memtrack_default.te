@@ -1,0 +1,7 @@
+allow hal_memtrack_default {
+    vendor_ion_debugfs
+    vendor_mali_debugfs
+}:file { getattr read };
+allow hal_memtrack_default platform_app:dir open;
+allow hal_memtrack_default priv_app:dir open;
+allow hal_memtrack_default webview_zygote:dir read;

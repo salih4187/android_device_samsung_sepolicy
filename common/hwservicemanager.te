@@ -1,0 +1,48 @@
+allow hwservicemanager runtime_event_log_tags_file:file map;
+
+allow hwservicemanager hal_vendor_hwcservice_default:binder call;
+allow hwservicemanager hal_vendor_hwcservice_default:dir search;
+allow hwservicemanager hal_vendor_hwcservice_default:file { read open };
+allow hwservicemanager hal_vendor_hwcservice_default:process getattr;
+
+# for dmd daemon
+allow hwservicemanager dmd:binder { call transfer };
+allow hwservicemanager dmd:dir search;
+allow hwservicemanager dmd:file { read open };
+allow hwservicemanager dmd:process getattr;
+
+# for rild
+allow hwservicemanager rild:binder { call transfer };
+allow hwservicemanager rild:dir search;
+allow hwservicemanager rild:file { read open };
+allow hwservicemanager rild:process getattr;
+
+# for sced
+allow hwservicemanager sced:binder { call transfer };
+allow hwservicemanager sced:dir search;
+allow hwservicemanager sced:file { read open };
+allow hwservicemanager sced:process getattr;
+
+# for gpsd
+allow hwservicemanager gpsd:binder { call transfer };
+allow hwservicemanager gpsd:dir search;
+allow hwservicemanager gpsd:file { read open };
+allow hwservicemanager gpsd:process getattr;
+
+# for ArmNN
+allow hwservicemanager hal_armnn_default:binder call;
+allow hwservicemanager hal_armnn_default:dir search;
+allow hwservicemanager hal_armnn_default:file { read open };
+allow hwservicemanager hal_armnn_default:process getattr;
+
+# for OFI
+allow hwservicemanager hal_ofi_default:binder { call transfer };
+allow hwservicemanager hal_ofi_default:dir search;
+allow hwservicemanager hal_ofi_default:file { read open };
+allow hwservicemanager hal_ofi_default:process getattr;
+
+# for exynosdisplayfeature
+allow hwservicemanager hal_vendor_exynosdisplayfeature_default:binder call;
+allow hwservicemanager hal_vendor_exynosdisplayfeature_default:dir search;
+allow hwservicemanager hal_vendor_exynosdisplayfeature_default:file { read open };
+allow hwservicemanager hal_vendor_exynosdisplayfeature_default:process getattr;

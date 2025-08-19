@@ -1,0 +1,40 @@
+get_prop(rild, vendor_rild_prop);
+set_prop(rild, vendor_rild_prop);
+
+get_prop(rild, hwservicemanager_prop);
+set_prop(rild, hwservicemanager_prop);
+
+get_prop(rild, vendor_sys_default_prop);
+set_prop(rild, vendor_sys_default_prop);
+
+get_prop(rild, vendor_config_default_prop);
+set_prop(rild, vendor_config_default_prop);
+
+get_prop(rild, vendor_ro_config_default_prop);
+set_prop(rild, vendor_ro_config_default_prop);
+
+get_prop(rild, system_boot_reason_prop);
+
+allow rild vendor_telephony_log_file:dir create_dir_perms;
+allow rild vendor_telephony_log_file:file create_file_perms;
+allow rild proc_net:file write;
+allow rild radio_device:chr_file rw_file_perms;
+#allow rild vendor_rild_prop:file r_file_perms;
+allow rild vendor_rild_prop:property_service set;
+allow rild vendor_data_file:dir create_dir_perms;
+allow rild vendor_data_file:file create_file_perms;
+allow rild vendor_data_file:file ioctl;
+
+allow rild gpsd:binder call;
+allow rild hal_audio_default:binder call;
+allow rild hal_secure_element_default:binder call;
+allow rild system_app:binder call;
+allow rild vendor_data_file:file { read getattr open append };
+allow rild vendor_telephony_app:binder call;
+allow rild vendor_ims_app:binder { call };
+allow rild platform_app:binder call;
+
+# for hal service
+allow rild hidl_base_hwservice:hwservice_manager add;
+allow rild hwservicemanager:binder { call transfer };
+allow rild hal_exynos_rild_hwservice:hwservice_manager add;

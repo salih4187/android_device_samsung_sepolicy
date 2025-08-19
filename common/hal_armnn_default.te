@@ -1,0 +1,9 @@
+type hal_armnn_default, domain;
+type hal_armnn_default_exec, exec_type, vendor_file_type, file_type;
+init_daemon_domain(hal_armnn_default)
+hal_server_domain(hal_armnn_default, hal_neuralnetworks)
+
+allow hal_armnn_default hidl_base_hwservice:hwservice_manager add;
+allow hal_armnn_default hwservicemanager:binder { transfer call };
+#allow hal_armnn_default hwservicemanager_prop:file r_file_perms;
+allow hal_armnn_default gpu_device:chr_file { read write open getattr ioctl map };

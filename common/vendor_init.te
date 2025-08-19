@@ -1,0 +1,16 @@
+allow vendor_init file_contexts_file:file map;
+set_prop(vendor_init, vendor_mobicoredaemon_prop);
+#set_prop(vendor_init, vendor_wlbtd_prop);
+
+get_prop(vendor_init, vendor_sys_default_prop);
+set_prop(vendor_init, vendor_sys_default_prop);
+get_prop(vendor_init, vendor_config_default_prop);
+set_prop(vendor_init, vendor_config_default_prop);
+get_prop(vendor_init, vendor_ro_config_default_prop);
+set_prop(vendor_init, vendor_ro_config_default_prop);
+set_prop(vendor_init, vendor_hwc_prop);
+set_prop(vendor_init, vendor_eden_prop);
+
+allow vendor_init sysfs_vendor_uartcon:file {getattr read setattr write rw_file_perms};
+allow vendor_init unlabeled:dir { getattr relabelfrom };
+allow vendor_init sysfs:file setattr;

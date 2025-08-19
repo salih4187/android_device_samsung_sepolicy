@@ -1,0 +1,7 @@
+allow hal_wifi_supplicant_default devpts:chr_file { read write getattr open };
+allow hal_wifi_supplicant_default devpts:file getattr;
+allow hal_wifi_supplicant_default efs_file:dir search;
+allow hal_wifi_supplicant_default proc_net:file write;
+allow hal_wifi_supplicant_default vendor_wlbtd_log_file:dir { create_dir_perms search };
+allow hal_wifi_supplicant_default vendor_wlbtd_log_file:file create_file_perms;
+allow hal_wifi_supplicant_default hal_wlbt_hwservice:hwservice_manager { add find };

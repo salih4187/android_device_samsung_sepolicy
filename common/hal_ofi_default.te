@@ -1,0 +1,13 @@
+type hal_ofi_default, domain;
+type hal_ofi_default_exec, exec_type, vendor_file_type, file_type;
+
+init_daemon_domain(hal_ofi_default)
+hal_client_domain(hal_ofi_default, hal_allocator)
+
+allow hal_ofi_default hwservicemanager:binder { transfer call };
+allow hal_ofi_default hidl_base_hwservice:hwservice_manager add;
+allow hal_ofi_default hidl_allocator_hwservice:hwservice_manager find;
+allow hal_ofi_default hal_ofi_hwservice:hwservice_manager add;
+allow hal_ofi_default ion_device:chr_file { read write open getattr ioctl map };
+allow hal_ofi_default vendor_vipx_device:chr_file { read write open getattr ioctl map };
+allow hal_ofi_default vendor_dsp_device:chr_file { read write open getattr ioctl map };

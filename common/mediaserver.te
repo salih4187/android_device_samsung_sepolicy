@@ -1,0 +1,6 @@
+#allow mediaserver vendor_fw_file:file r_file_perms;
+allow mediaserver vendor_file:dir r_dir_perms;
+allow mediaserver hal_vendor_hwcservice_default:binder call;
+allow mediaserver hal_vendor_surfaceflinger_hwservice:hwservice_manager find;
+allow mediaserver hal_configstore_default:binder call;
+#allow mediaserver hal_configstore_ISurfaceFlingerConfigs:hwservice_manager find;

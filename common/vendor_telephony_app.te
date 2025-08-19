@@ -1,0 +1,102 @@
+type vendor_telephony_app, domain;
+
+app_domain(vendor_telephony_app);
+binder_use(vendor_telephony_app);
+
+get_prop(vendor_telephony_app, vendor_rild_prop);
+set_prop(vendor_telephony_app, vendor_rild_prop);
+
+get_prop(vendor_telephony_app, vendor_slog_prop);
+set_prop(vendor_telephony_app, vendor_slog_prop);
+
+get_prop(vendor_telephony_app, vendor_sys_default_prop);
+set_prop(vendor_telephony_app, vendor_sys_default_prop);
+get_prop(vendor_telephony_app, vendor_persist_sys_default_prop);
+set_prop(vendor_telephony_app, vendor_persist_sys_default_prop);
+get_prop(vendor_telephony_app, vendor_ro_sys_default_prop);
+
+get_prop(vendor_telephony_app, vendor_config_default_prop);
+set_prop(vendor_telephony_app, vendor_config_default_prop);
+get_prop(vendor_telephony_app, vendor_persist_config_default_prop);
+set_prop(vendor_telephony_app, vendor_persist_config_default_prop);
+get_prop(vendor_telephony_app, vendor_ro_config_default_prop);
+
+get_prop(vendor_telephony_app, vendor_default_prop);
+
+get_prop(vendor_telephony_app, exported_system_radio_prop);
+set_prop(vendor_telephony_app, exported_system_radio_prop);
+
+get_prop(vendor_telephony_app, vendor_persist_sys_default_prop);
+set_prop(vendor_telephony_app, vendor_persist_sys_default_prop);
+
+allow vendor_telephony_app vendor_telephony_log_file:dir create_dir_perms;
+allow vendor_telephony_app vendor_telephony_log_file:file create_file_perms;
+allow vendor_telephony_app vendor_telephony_data_file:dir create_dir_perms;
+allow vendor_telephony_app vendor_telephony_data_file:file create_file_perms;
+allow vendor_telephony_app system_app_data_file:dir create_dir_perms;
+allow vendor_telephony_app system_app_data_file:file create_file_perms;
+
+allow vendor_telephony_app {
+    dmd
+    dumpstate
+    rild
+    sced
+}:unix_stream_socket connectto;
+
+allow vendor_telephony_app {
+    activity_service
+    appops_service
+    audio_service
+    cameraserver_service
+    connectivity_service
+    content_service
+    display_service
+    mediaextractor_service
+    mediametrics_service
+    mediaserver_service
+    media_session_service
+    mount_service
+    network_management_service
+    notification_service
+    power_service
+    radio_service
+    registry_service
+    sims_service
+    wifi_service
+    surfaceflinger_service
+    autofill_service
+    textservices_service
+}:service_manager find;
+
+allow vendor_telephony_app adbd:dir search;
+allow vendor_telephony_app anr_data_file:dir { read open };
+allow vendor_telephony_app dmd:binder { transfer call };
+allow vendor_telephony_app dumpstate_exec:file getattr;
+allow vendor_telephony_app hal_graphics_composer_default:dir { read search };
+allow vendor_telephony_app hwservicemanager:hwservice_manager list;
+allow vendor_telephony_app input_service:service_manager find;
+allow vendor_telephony_app logd:dir search;
+allow vendor_telephony_app nfc:dir search;
+allow vendor_telephony_app priv_app:dir search;
+allow vendor_telephony_app priv_app:lnk_file read;
+allow vendor_telephony_app rild:binder { transfer call };
+allow vendor_telephony_app runtime_event_log_tags_file:file map;
+allow vendor_telephony_app sced:binder { transfer call };
+allow vendor_telephony_app self:netlink_route_socket create;
+allow vendor_telephony_app self:rawip_socket create;
+allow vendor_telephony_app servicemanager:dir { read search open };
+allow vendor_telephony_app servicemanager:lnk_file read;
+allow vendor_telephony_app servicemanager:service_manager list;
+allow vendor_telephony_app shell:dir search;
+allow vendor_telephony_app system_app:process signal;
+allow vendor_telephony_app system_file:file lock;
+allow vendor_telephony_app tombstone_data_file:dir read;
+allow vendor_telephony_app vendor_data_file:dir { write remove_name read add_name open };
+allow vendor_telephony_app vendor_data_file:file { ioctl append write getattr setattr read create unlink open };
+allow vendor_telephony_app sysfs_vendor_uartcon:file {getattr read setattr write rw_file_perms};
+
+# Telphony hal access
+allow vendor_telephony_app {
+    hal_exynos_dmd_hwservice
+    hal_exynos_rild_hwservice
+}:hwservice_manager find;

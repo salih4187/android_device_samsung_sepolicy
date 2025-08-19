@@ -1,0 +1,38 @@
+# debugfs
+genfscon debugfs /abox  u:object_r:vendor_abox_debugfs:s0
+genfscon debugfs /ion   u:object_r:vendor_ion_debugfs:s0
+genfscon debugfs /mali  u:object_r:vendor_mali_debugfs:s0
+genfscon debugfs /scsc  u:object_r:vendor_wlbtd_debugfs:s0
+genfscon debugfs /dma_buf  u:object_r:vendor_ion_debugfs:s0
+
+# sysfs
+genfscon sysfs /devices/platform/battery/power_supply    u:object_r:sysfs_batteryinfo:s0
+genfscon sysfs /devices/virtual/sec/switch/uart_sel  u:object_r:sysfs_vendor_uartcon:s0
+
+# proc
+#genfscon proc /slabinfo u:object_r:proc_meminfo:s0
+
+#sysfs for thermal
+genfscon sysfs /devices/virtual/thermal/                       u:object_r:sysfs_thermal:s0
+
+### slsi chub device
+genfscon sysfs /devices/virtual/nanohub/nanohub                       u:object_r:sysfs_vendor_chub:s0
+
+### slsi wlbt udilog
+genfscon proc /driver/unifi0/build    u:object_r:vendor_wlbt_build:s0
+### slsi wlbt udilog
+
+### slsi wlbt btlog
+genfscon sysfs /module/scsc_logring/parameters/scsc_reset_all_droplevels_to    u:object_r:vendor_wlbt_sysfs_scsc_reset_all_droplevels_to:s0
+genfscon sysfs /module/scsc_logring/parameters/scsc_droplevel_mlme             u:object_r:vendor_wlbt_sysfs_scsc_droplevel_mlme:s0
+genfscon sysfs /module/scsc_logring/parameters/scsc_droplevel_mx_fw            u:object_r:vendor_wlbt_sysfs_scsc_droplevel_mx_fw:s0
+genfscon sysfs /module/scsc_logring/parameters/scsc_redirect_to_printk_droplvl u:object_r:vendor_wlbt_sysfs_scsc_redirect_to_printk_droplvl:s0
+genfscon sysfs /module/scsc_logring/parameters/scsc_droplevel_udi              u:object_r:vendor_wlbt_sysfs_scsc_droplevel_udi:s0
+genfscon sysfs /module/scsc_logring/parameters/scsc_droplevel_fw_test          u:object_r:vendor_wlbt_sysfs_scsc_droplevel_fw_test:s0
+genfscon sysfs /module/scsc_logring/parameters/scsc_droplevel_bt_h4            u:object_r:vendor_wlbt_sysfs_scsc_droplevel_bt_h4:s0
+genfscon sysfs /module/scsc_bt/parameters/mxlog_filter                         u:object_r:vendor_wlbt_sysfs_mxlog_filter:s0
+### slsi wlbt btlog
+
+### slsi accel sensor
+genfscon sysfs /bus/iio/devices/iio:device1	u:object_r:vendor_sensor_sysfs:s0
+### slsi accel sensor

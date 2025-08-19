@@ -1,0 +1,40 @@
+type dmd, domain;
+type dmd_exec, exec_type, vendor_file_type, file_type;
+init_daemon_domain(dmd);
+
+#typeattribute dmd vendor_executes_system_violators;
+get_prop(dmd, vendor_rild_prop);
+set_prop(dmd, vendor_rild_prop);
+
+get_prop(dmd, vendor_sys_default_prop);
+set_prop(dmd, vendor_sys_default_prop);
+
+get_prop(dmd, vendor_config_default_prop);
+set_prop(dmd, vendor_config_default_prop);
+
+get_prop(dmd, vendor_persist_sys_default_prop);
+set_prop(dmd, vendor_persist_sys_default_prop)
+
+get_prop(dmd, hwservicemanager_prop);
+set_prop(dmd, hwservicemanager_prop);
+
+allow dmd vendor_telephony_log_file:dir create_dir_perms;
+allow dmd vendor_telephony_log_file:file create_file_perms;
+allow dmd init:unix_stream_socket connectto;
+allow dmd property_socket:sock_file write;
+allow dmd radio_device:chr_file { ioctl read write open };
+allow dmd self:capability { setuid };
+allow dmd serial_device:chr_file { read write ioctl open };
+#allow dmd system_file:file execute_no_trans;
+allow dmd vendor_data_file:dir create_dir_perms;
+allow dmd vendor_data_file:file create_file_perms;
+
+# for hal service
+allow dmd hwservicemanager_prop:file read;
+allow dmd hal_exynos_dmd_hwservice:hwservice_manager add;
+allow dmd hidl_base_hwservice:hwservice_manager add;
+allow dmd debugfs_tracing:file write;
+allow dmd hwservicemanager:binder call;
+allow dmd debugfs_tracing:file open;
+allow dmd hwservicemanager:binder transfer;
+allow dmd vendor_telephony_app:binder call;

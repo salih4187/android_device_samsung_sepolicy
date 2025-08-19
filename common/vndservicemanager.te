@@ -1,0 +1,6 @@
+allow vndservicemanager hal_graphics_composer_default:dir search;
+allow vndservicemanager hal_graphics_composer_default:file { read open };
+allow vndservicemanager hal_graphics_composer_default:process getattr;
+allow vndservicemanager hal_vendor_hwcservice_default:dir search;
+allow vndservicemanager hal_vendor_hwcservice_default:file { read open };
+allow vndservicemanager hal_vendor_hwcservice_default:process getattr;

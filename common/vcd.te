@@ -1,0 +1,17 @@
+type vcd, domain;
+type vcd_exec, exec_type, vendor_file_type, file_type;
+init_daemon_domain(vcd);
+
+get_prop(vcd, vendor_rild_prop);
+set_prop(vcd, vendor_rild_prop);
+
+get_prop(vcd, vendor_sys_default_prop);
+set_prop(vcd, vendor_sys_default_prop);
+
+get_prop(vcd, vendor_config_default_prop);
+set_prop(vcd, vendor_config_default_prop);
+
+allow vcd self:capability { setuid };
+allow vcd serial_device:chr_file rw_file_perms;
+allow vcd radio_device:chr_file rw_file_perms;
+allow vcd rild:unix_stream_socket connectto;

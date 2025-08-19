@@ -1,0 +1,8 @@
+type sims_service, app_api_service, system_server_service, service_manager_type;
+type exynos_display_service, app_api_service, system_server_service, service_manager_type;
+type epic_service, app_api_service, system_api_service, system_server_service, service_manager_type;
+
+#From Trustonic
+#Trustonic TEE HAL and TEE Registry syste services need to be declared as system services
+type tee_service, app_api_service, service_manager_type;
+type teeregistry_service, service_manager_type;

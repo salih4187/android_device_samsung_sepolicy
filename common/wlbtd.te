@@ -1,0 +1,69 @@
+type wlbtd, domain;
+type wlbtd_exec, exec_type, vendor_file_type, file_type;
+
+init_daemon_domain(wlbtd);
+
+set_prop(wlbtd, vendor_wlbtd_prop);
+
+allow wlbtd vendor_wlbtd_device:chr_file rw_file_perms;
+allow wlbtd wlbtd_exec:file rx_file_perms;
+
+# sd card
+allow wlbtd sdcard_type:dir create_dir_perms;
+allow wlbtd sdcard_type:file create_file_perms;
+
+# execute permissions
+allow wlbtd vendor_toolbox_exec:file rx_file_perms;
+
+# Read dmesg
+allow wlbtd kernel:system syslog_read;
+# access to /dev/kmsg for dmesg
+allow wlbtd kmsg_device:chr_file { open read };
+allow wlbtd kmsg_device:file { open read };
+
+allow wlbtd proc:file { getattr open read };
+
+allow wlbtd storage_file:lnk_file read;
+allow wlbtd storage_file:dir  { search };
+allow wlbtd mnt_user_file:dir search;
+allow wlbtd mnt_user_file:lnk_file read;
+
+allow wlbtd vendor_file:file execute_no_trans;
+
+# netlink permissions
+allow wlbtd self:netlink_generic_socket { setopt create bind getattr read write };
+# access to /sys/[kernel|module]
+allow wlbtd sysfs:file rw_file_perms;
+
+# log file permissions
+allow wlbtd vendor_log_file:dir { search getattr };
+allow wlbtd vendor_wlbtd_log_file:dir create_dir_perms;
+allow wlbtd vendor_wlbtd_log_file:file create_file_perms;
+
+# logcat permissions
+#allow wlbtd logcat_exec:file rx_file_perms;
+allow wlbtd logdr_socket:sock_file write;
+allow wlbtd logd:unix_stream_socket connectto;
+#allow wlbtd system_file:file { r_file_perms execute };
+allow wlbtd system_data_file:dir getattr;
+
+# debugfs
+allow wlbtd vendor_wlbtd_debugfs:file { read getattr };
+
+allow wlbtd rootfs:dir { read open };
+# set property permissions
+allow wlbtd property_socket:sock_file { write };
+allow wlbtd init:unix_stream_socket connectto;
+
+allow wlbtd vendor_wlbtd_prop:file { read getattr open map };
+
+# user debug build
+#allow { adbd shell } wlbtd_exec:file getattr;
+allow shell wlbtd_exec:file getattr;
+allow shell vendor_wlbtd_log_file:dir getattr;
+
+# popen in wlbtd
+allow wlbtd vendor_shell_exec:file execute_no_trans;
+
+# allow to set vendor.wlan.firmware.version, vendor.wlan.driver.version
+allow hal_wifi_default exported_wifi_prop:property_service set;

@@ -1,0 +1,43 @@
+#from Trustonic
+##
+# Trustonic TEE (mobicore) daemon
+# Android Version Support: 8.0 (O)
+#
+
+# ==============================================
+# Type Declaration
+# ==============================================
+type mobicore, domain, mlstrustedsubject;
+type mobicore_exec, exec_type, file_type, vendor_file_type;
+type mobicore_admin_device, dev_type;
+type mobicore_user_device, dev_type, mlstrustedobject;
+type mobicore_tui_device, dev_type;
+type mobicore_data_registry_file, file_type, data_file_type, mlstrustedobject;
+type mobicore_system_registry_file, file_type, vendor_file_type, mlstrustedobject;
+
+# ==============================================
+# Mobicore Policy Rule
+# ==============================================
+# Mobicore daemon rules
+init_daemon_domain(mobicore)
+allow mobicore mobicore_admin_device:chr_file rw_file_perms;
+allow mobicore mobicore_user_device:chr_file rw_file_perms;
+allow mobicore mobicore_data_registry_file:dir { rw_dir_perms create rename rmdir };
+allow mobicore mobicore_data_registry_file:file { rw_file_perms };
+allow mobicore mobicore_system_registry_file:file { r_file_perms };
+allow mobicore self:netlink_socket create_socket_perms_no_ioctl;
+
+# Allow mcDriverDaemon to start TUI TEE driver.
+allow mobicore mobicore_tui_device:chr_file rw_file_perms;
+
+#ExySp: Added by S.LSI
+#neverallow mobicore apk_data_file:dir search;
+allow mobicore efs_file:dir search;
+allow mobicore init:unix_stream_socket connectto;
+allow mobicore mobicore_data_registry_file:file create;
+allow mobicore mobicore_data_registry_file:lnk_file { rw_file_perms };
+allow mobicore property_socket:sock_file write;
+allow mobicore vendor_log_file:dir { rw_dir_perms create rename rmdir };
+allow mobicore vendor_log_file:file rw_file_perms;
+
+set_prop(mobicore, vendor_mobicoredaemon_prop);

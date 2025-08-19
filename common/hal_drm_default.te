@@ -1,0 +1,12 @@
+allow hal_drm_default {
+    vendor_secmem_device
+    mobicore_user_device
+    vndbinder_device
+}:chr_file rw_file_perms;
+
+allow hal_drm_default { mnt_vendor_file vendor_data_file efs_file persist_file }:dir { read search open };
+allow hal_drm_default { vendor_data_file efs_file persist_file }:file r_file_perms;
+
+allow hal_drm_default mediadrm_vendor_data_file:dir create_dir_perms;
+allow hal_drm_default mediadrm_vendor_data_file:file create_file_perms;
+

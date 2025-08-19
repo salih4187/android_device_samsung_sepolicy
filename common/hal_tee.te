@@ -1,0 +1,12 @@
+# from Trustonic
+# Trustonic TEE HAL
+# HAL client can communicate with the server via binder
+binder_call(hal_tee_client, hal_tee_server)
+# HAL server can communicate with the client via binder
+binder_call(hal_tee_server, hal_tee_client)
+
+# HAL server can register itself as implementing the TEE HAL
+add_hwservice(hal_tee_server, hal_tee_hwservice)
+# HAL client can request TEE HAL service
+allow hal_tee_client hal_tee_hwservice:hwservice_manager find;
+

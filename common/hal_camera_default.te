@@ -1,0 +1,48 @@
+allow hal_camera_default hal_graphics_composer_default:fd use;
+allow hal_camera_default hal_graphics_mapper_hwservice:hwservice_manager find;
+allow hal_camera_default {
+    vndbinder_device
+    vendor_vipx_device
+    gpu_device
+}:chr_file rw_file_perms;
+allow hal_camera_default vendor_camera_data_file:dir create_dir_perms;
+allow hal_camera_default vendor_camera_data_file:file create_file_perms;
+allow hal_camera_default vendor_media_data_file:dir create_dir_perms;
+allow hal_camera_default vendor_media_data_file:file create_file_perms;
+allow hal_camera_default vendor_m2m1shot_device:chr_file {open read write ioctl};
+allow hal_camera_default vendor_mscl_device:chr_file {open read write ioctl};
+allow hal_camera_default system_server:binder { call transfer };
+
+# Access to camera flash sysfs
+allow hal_camera_default sysfs_camera_flash_file:file rw_file_perms;
+
+allow hal_camera_default sysfs_leds:dir search;
+allow hal_camera_default sysfs_leds:file rw_file_perms;
+
+allow hal_camera_default persist_file:dir search;
+allow hal_camera_default persist_file:file r_file_perms;
+
+allow hal_camera_default hal_vendor_eden_runtime_default:binder { call transfer };
+allow hal_camera_default hal_vendor_eden_runtime_hwservice:hwservice_manager find;
+allow hal_camera_default hal_vendor_eden_runtime_default:fd use;
+
+# for eden framework
+allow hal_camera_default sysfs_npu_version:file { getattr open read };
+allow hal_camera_default gpu_device:chr_file { getattr ioctl map open read write };
+allow hal_camera_default ion_device:chr_file { ioctl open read };
+allow hal_camera_default vendor_fw_file:dir { search };
+allow hal_camera_default vendor_npu_firmware_file:file { read open getattr };
+allow hal_camera_default vendor_npu_device:chr_file { ioctl open read write };
+allow hal_camera_default data_eden_gpu_file:file { getattr open read };
+allow hal_camera_default data_eden_gpu_file:dir { search };
+allow hal_camera_default vendor_eden_gpu_vendor_file:file { getattr open read };
+allow hal_camera_default vendor_eden_gpu_vendor_file:dir { search };
+allow hal_camera_default vendor_npu_data_file:file { getattr open read };
+allow hal_camera_default vendor_npu_data_file:dir { search };
+
+get_prop(hal_camera_default, vendor_eden_prop);
+set_prop(hal_camera_default, vendor_camera_prop);
+get_prop(hal_camera_default, vendor_camera_prop);
+
+allow hal_camera_default persist_file:dir search;
+allow hal_camera_default persist_file:file r_file_perms;

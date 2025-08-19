@@ -1,0 +1,54 @@
+type cbd, domain;
+type cbd_exec, exec_type, vendor_file_type, file_type;
+init_daemon_domain(cbd);
+
+#set_prop(cbd, radio_prop);
+set_prop(cbd, vendor_rild_prop);
+#set_prop(cbd, vendor_default_prop);
+
+get_prop(cbd, vendor_sys_default_prop);
+set_prop(cbd, vendor_sys_default_prop);
+
+get_prop(cbd, vendor_config_default_prop);
+set_prop(cbd, vendor_config_default_prop);
+
+get_prop(cbd, vendor_ro_config_default_prop);
+set_prop(cbd, vendor_ro_config_default_prop);
+
+get_prop(cbd, exported3_radio_prop);
+
+allow cbd block_device:dir { search };
+allow cbd efs_file:dir { search write add_name };
+allow cbd efs_file:file { create_file_perms };
+allow cbd vendor_cbd_log_file:dir create_dir_perms;
+allow cbd vendor_cbd_log_file:file create_file_perms;
+allow cbd healthd:file read;
+allow cbd mediacodec:file read;
+allow cbd kernel:system syslog_read;
+allow cbd kmsg_device:chr_file rw_file_perms;
+allow cbd modem_block_device:blk_file r_file_perms;
+allow cbd platform_app:file read;
+allow cbd priv_app:file read;
+allow cbd proc:file r_file_perms;
+allow cbd radio_device:chr_file rw_file_perms;
+allow cbd vendor_rild_prop:file { read getattr open };
+allow cbd vendor_shell_exec:file execute_no_trans;
+allow cbd cbd_sysfs:file { open write read };
+
+allow cbd {
+    bluetooth
+    vendor_telephony_app
+    hal_audio_default
+    hal_graphics_composer_default
+    hal_power_default
+    kernel
+    logd
+    platform_app
+    rfsd
+    sdcardd
+    su
+    surfaceflinger
+    system_server
+}:file read;
+
+allow cbd self:capability { chown };

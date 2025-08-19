@@ -1,0 +1,3 @@
+allow mediaextractor app_data_file:file write;
+allow mediaextractor { vfat exfat fuse }:file r_file_perms;
+allow mediaextractor system_server:fifo_file { write append };

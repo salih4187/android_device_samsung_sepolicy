@@ -1,0 +1,72 @@
+binder_use(vendor_ims_app);
+
+set_prop(vendor_ims_app, vendor_rild_prop);
+get_prop(vendor_ims_app, vendor_rild_prop);
+
+set_prop(vendor_ims_app, vendor_ims_prop);
+get_prop(vendor_ims_app, vendor_ims_prop);
+
+allow vendor_ims_app activity_task_service:service_manager find;
+allow vendor_ims_app textservices_service:service_manager find;
+
+allow vendor_ims_app dnsproxyd_socket:sock_file write;
+
+allow vendor_ims_app hal_exynos_rild_hwservice:hwservice_manager find;
+
+allow vendor_ims_app rild:binder { call transfer };
+
+allow vendor_ims_app self:udp_socket { create connect bind setattr };
+
+allow vendor_ims_app system_app_data_file:dir create_dir_perms;
+allow vendor_ims_app system_app_data_file:file create_file_perms;
+
+allow vendor_ims_app vendor_ims_data_file:dir create_dir_perms;
+allow vendor_ims_app vendor_ims_data_file:file create_file_perms;
+
+allow vendor_ims_app vendor_misc_data_file:dir create_dir_perms;
+allow vendor_ims_app vendor_misc_data_file:file create_file_perms;
+allow vendor_ims_app vendor_misc_data_file:sock_file { create write unlink setattr };
+
+allow vendor_ims_app radio_data_file:dir { getattr search };
+allow vendor_ims_app runtime_event_log_tags_file:file map;
+
+allow vendor_ims_app vpn_data_file:dir { write search add_name};
+
+allow vendor_ims_app {
+    activity_service
+    appops_service
+    audio_service
+    audioserver_service
+    cameraserver_service
+    connectivity_service
+    content_service
+    display_service
+    mediaextractor_service
+    mediametrics_service
+    mediaserver_service
+    media_session_service
+    mount_service
+    network_management_service
+    notification_service
+    power_service
+    radio_service
+    registry_service
+    wifi_service
+    usb_service
+    user_service
+    surfaceflinger_service
+    location_service
+}:service_manager find;
+
+allow vendor_ims_app {
+    charonservice
+}:unix_stream_socket connectto;
+
+allow vendor_ims_app init:unix_stream_socket connectto;
+allow vendor_ims_app property_socket:sock_file write;
+
+allow vendor_ims_app radio_prop:property_service set;
+
+typeattribute vendor_ims_app netdomain;
+
+unix_socket_connect(vendor_ims_app, dnsproxyd, netd)

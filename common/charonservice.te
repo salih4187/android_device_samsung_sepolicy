@@ -1,0 +1,58 @@
+type charonservice, domain;
+type charonservice_exec, exec_type, vendor_file_type, file_type;
+
+typeattribute charonservice mlstrustedsubject;
+
+init_daemon_domain(charonservice);
+net_domain(charonservice);
+
+get_prop(charonservice, vendor_ims_prop);
+set_prop(charonservice, vendor_ims_prop);
+
+dontaudit charonservice self:capability { dac_read_search dac_override };
+dontaudit charonservice system_file:file { ioctl execute_no_trans };
+dontaudit charonservice net_data_file:dir search;
+dontaudit charonservice net_data_file:file open;
+dontaudit charonservice vendor_ims_data_file:file { execute execute_no_trans open read };
+dontaudit charonservice shell_exec:file { execute execute_no_trans getattr map open read };
+dontaudit charonservice radio_prop:file { read getattr map open };
+
+allowxperm charonservice self:udp_socket ioctl { SIOCSIFFLAGS SIOCSIFMTU };
+allowxperm charonservice tun_device:chr_file ioctl { TUNSETIFF };
+
+allow charonservice self:capability fsetid;
+allow charonservice self:capability2 wake_alarm;
+
+allow charonservice net_data_file:file { read getattr };
+
+allow charonservice kernel:system module_request;
+
+allow charonservice vendor_misc_data_file:dir { write search };
+allow charonservice vendor_misc_data_file:dir create_dir_perms;
+allow charonservice vendor_misc_data_file:file create_file_perms;
+allow charonservice vendor_misc_data_file:sock_file { create setattr unlink write};
+
+allow charonservice vendor_ims_data_file:dir search;
+allow charonservice vendor_ims_data_file:file getattr;
+
+allow charonservice proc_net:file { open getattr write};
+
+allow charonservice self:netlink_route_socket { nlmsg_write create };
+allow charonservice self:netlink_xfrm_socket { write create bind nlmsg_read nlmsg_write read getattr};
+allow charonservice self:capability { net_raw net_bind_service net_admin chown fowner};
+
+allow charonservice net_dns_prop:file { open getattr read map };
+allow charonservice self:udp_socket { create connect bind setattr ioctl };
+allow charonservice self:tun_socket create;
+allow charonservice tun_device:chr_file rw_file_perms;
+
+allow charonservice {
+    vendor_ims_app
+}:unix_stream_socket connectto;
+
+allow charonservice init:unix_stream_socket connectto;
+allow charonservice property_socket:sock_file write;
+
+typeattribute charonservice netdomain;
+
+unix_socket_connect(charonservice, dnsproxyd, netd)

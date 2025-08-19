@@ -1,0 +1,36 @@
+vendor.samsung_slsi.hardware.radio::IOemSamsungslsi                   u:object_r:hal_telephony_hwservice:s0
+vendor.samsung_slsi.hardware.ExynosHWCServiceTW::IExynosHWCServiceTW  u:object_r:hal_vendor_surfaceflinger_hwservice:s0
+vendor.samsung_slsi.hardware.configstore::IExynosHWCConfigs           u:object_r:hal_configstore_ISurfaceFlingerConfigs:s0
+vendor.samsung_slsi.hardware.epic::IEpicRequest                       u:object_r:hal_vendor_epic_hwservice:s0
+
+# dmd HAL
+vendor.samsung_slsi.telephony.hardware.oemservice::IOemService        u:object_r:hal_exynos_dmd_hwservice:s0
+
+# rild HAL
+vendor.samsung_slsi.telephony.hardware.radio::IOemSamsungslsi        u:object_r:hal_exynos_rild_hwservice:s0
+vendor.samsung_slsi.telephony.hardware.radioExternal::IOemSlsiRadioExternal        u:object_r:hal_exynos_rild_hwservice:s0
+
+# gnss HAL
+vendor.samsung.hardware.gnss::ISlsiGnss                               u:object_r:hal_gnss_hwservice:s0
+
+# wlbt auto recovery
+vendor.samsung_slsi.hardware.wifi.supplicant::ISupplicantVendor       u:object_r:hal_wlbt_hwservice:s0
+
+# ArmNN
+vendor.samsung.hardware.neuralnetworks::IDevice                       u:object_r:hal_neuralnetworks_hwservice:s0
+
+# from Trustonic
+#Declaring which HIDL interface is implemented by Trustonic TEE HAL
+vendor.trustonic.tee::ITee                        u:object_r:hal_tee_hwservice:s0
+vendor.trustonic.tee.tui::ITui                    u:object_r:hal_tee_hwservice:s0
+#Declaring which HIDL interface is implemented by Trustonic TEE Registry HAL
+vendor.trustonic.teeregistry::ITeeRegistry        u:object_r:hal_teeregistry_hwservice:s0
+
+# OFI HAL
+vendor.samsung_slsi.hardware.ofi::IOfiService                         u:object_r:hal_ofi_hwservice:s0
+
+# EDEN 
+vendor.samsung_slsi.hardware.eden_runtime::IEdenruntime               u:object_r:hal_vendor_eden_runtime_hwservice:s0
+
+# exynosdisplayfeature
+vendor.samsung_slsi.hardware.exynosdisplayfeature::IExynosDisplayFeature  u:object_r:hal_vendor_exynosdisplayfeature_hwservice:s0

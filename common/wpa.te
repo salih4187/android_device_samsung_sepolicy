@@ -1,0 +1,6 @@
+type wpa, domain;
+type wpa_exec, exec_type, vendor_file_type, file_type;
+init_daemon_domain(wpa);
+
+allow wpa devpts:chr_file { read write getattr open };
+allow wpa wpa_exec:file execute_no_trans;

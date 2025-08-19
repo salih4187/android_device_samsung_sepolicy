@@ -1,0 +1,5 @@
+#============= zygote ==============
+get_prop(zygote, vendor_ro_config_default_prop);
+
+allow zygote debugfs_tracing_debug:filesystem mount;
+

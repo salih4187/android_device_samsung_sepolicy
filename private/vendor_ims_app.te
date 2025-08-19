@@ -1,0 +1,4 @@
+app_domain(vendor_ims_app);
+
+allow vendor_ims_app ashmem_device_service:service_manager find;
+allow vendor_ims_app vendor_default_prop:file read;

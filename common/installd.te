@@ -1,0 +1,5 @@
+allow installd dumpstate:fd use;
+allow installd dumpstate:fifo_file { read open };
+allow installd shell:fd use;
+allow installd shell:fifo_file { write read open };
+allow installd vendor_configs_file:file map;

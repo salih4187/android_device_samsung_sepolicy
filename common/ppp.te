@@ -1,0 +1,2 @@
+allow ppp mtp:pppox_socket { read write ioctl };
+allowxperm ppp mtp:pppox_socket ioctl ppp_ioctls;

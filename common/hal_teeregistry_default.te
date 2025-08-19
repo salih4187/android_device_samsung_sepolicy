@@ -1,0 +1,32 @@
+# from Trustonic
+type hal_teeregistry_default, domain;
+type hal_teeregistry_default_exec, exec_type, vendor_file_type, file_type;
+
+# Declaring itself as a TEE Registry HAL service
+hal_server_domain(hal_teeregistry_default, hal_teeregistry)
+
+# TEE Registry HAL server need to allocate HIDL memory
+hal_client_domain(hal_teeregistry_default, hal_allocator)
+allow hal_teeregistry_default hidl_memory_hwservice:hwservice_manager find;
+
+# Access to TEE driver nodes (user and admin)
+allow hal_teeregistry_default mobicore_user_device:chr_file rw_file_perms;
+allow hal_teeregistry_default mobicore_admin_device:chr_file rw_file_perms;
+
+# Registry folders need to be accessed by the HAL TEE registry service
+allow hal_teeregistry_default mobicore_data_registry_file:dir { rw_dir_perms create rename rmdir };
+allow hal_teeregistry_default mobicore_data_registry_file:file { rw_file_perms create };
+
+# On some platforms the authtoken recovery is on specific partition (need to uncomment if it is the case)
+# using the environment variable MC_AUTH_TOKEN_PATH
+# allow hal_teeregistry_default efs_file:file { rw_file_perms };
+
+# TEE Registry HAL server start at init, switching to its own domain
+init_daemon_domain(hal_teeregistry_default);
+
+# On some platforms the following rules are needed
+allow teeregistryd_app dnsproxyd_socket:sock_file write;
+allow teeregistryd_app self:udp_socket { bind setattr };
+allow teeregistryd_app system_app_data_file:dir search;
+allow teeregistryd_app system_app_data_file:file { getattr read };
+

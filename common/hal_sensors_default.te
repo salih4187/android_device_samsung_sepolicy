@@ -1,0 +1,19 @@
+allow hal_sensors_default vendor_nanohub_device:chr_file rw_file_perms;
+allow hal_sensors_default persist_file:dir { search add_name write };
+allow hal_sensors_default persist_file:file create_file_perms;
+allow hal_sensors_default persist_file:dir remove_name;
+
+allow hal_sensors_default mnt_vendor_file:dir { search };
+allow hal_sensors_default system_server:binder call;
+allow hal_sensors_default vendor_data_file:dir create_file_perms;
+allow hal_sensors_default sysfs:file { read open };
+allow hal_sensors_default vendor_data_file:dir add_name;
+allow hal_sensors_default vendor_data_file:dir remove_name;
+allow hal_sensors_default vendor_data_file:file { create unlink };
+
+allow hal_sensors_default vendor_log_file:dir search;
+allow hal_sensors_default vendor_chub_log_file:dir { search add_name write };
+allow hal_sensors_default vendor_chub_log_file:file create_file_perms;
+
+allow hal_sensors_default sysfs_vendor_chub:dir search;
+allow hal_sensors_default sysfs_vendor_chub:file r_file_perms;

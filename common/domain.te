@@ -1,0 +1,16 @@
+allow domain {
+    vendor_abox_debugfs
+    vendor_ion_debugfs
+    vendor_mali_debugfs
+    vendor_wlbtd_debugfs
+}:dir r_dir_perms;
+
+allow domain {
+    vendor_abox_debugfs
+    vendor_ion_debugfs
+    vendor_mali_debugfs
+    vendor_wlbtd_debugfs
+}:file { open ioctl lock };
+
+get_prop(domain, vendor_camera_prop);
+

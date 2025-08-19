@@ -1,0 +1,14 @@
+# Trustonic HAL attributes
+
+# Attribute for the HIDL Tee Service itself
+attribute hal_tee;
+# Attribute for the HIDL Tee Service caller ( system TeeService only)
+attribute hal_tee_client;
+# Attribute for the HIDL Tee Service server
+attribute hal_tee_server;
+# Attribute for the HIDL TeeRegisry Service itself
+attribute hal_teeregistry;
+# Attribute for the HIDL TeeRegistry Service caller ( system Rootpa only)
+attribute hal_teeregistry_client;
+# Attribute for the HIDL TeeRegistry server
+attribute hal_teeregistry_server;

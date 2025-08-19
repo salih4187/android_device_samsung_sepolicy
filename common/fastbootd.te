@@ -1,0 +1,12 @@
+allow fastbootd mmc_block_device:blk_file r_file_perms;
+allow fastbootd scsi_block_device:blk_file r_file_perms;
+allow fastbootd super_block_device:blk_file r_file_perms;
+allow fastbootd slotinfo_block_device:blk_file rw_file_perms;
+allow fastbootd boot_block_device:blk_file rw_file_perms;
+allow fastbootd efs_block_device:blk_file rw_file_perms;
+allow fastbootd dtbo_block_device:blk_file rw_file_perms;
+
+recovery_only(`
+	allow fastbootd sysfs_batteryinfo:dir r_dir_perms;
+	allow fastbootd sysfs_batteryinfo:file r_file_perms;
+')

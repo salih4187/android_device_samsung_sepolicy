@@ -1,0 +1,4 @@
+binder_use(cameraserver);
+
+allow cameraserver app_data_file:file write;
+allow cameraserver mediacodec:binder call;

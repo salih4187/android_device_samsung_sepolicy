@@ -1,0 +1,30 @@
+#from Trustonic
+#Trustonic TEE system Service (TeeService)
+type teed_app, domain;
+
+# It is System app
+typeattribute teed_app coredomain;
+app_domain(teed_app)
+
+# It is a service to be called via binder
+binder_service(teed_app)
+# It is a service using bind
+binder_use(teed_app)
+
+# Need to declare itself as a system service
+add_service(teed_app, tee_service)
+
+# Client to the TEE HAL (only component to be so)
+hal_client_domain(teed_app, hal_tee)
+# Client to the HIDL memory allocator (to be able to do zero-copy)
+hal_client_domain(teed_app, hal_allocator)
+
+# Few allow rules needed for all system services ( can vary on platforms - those are needed on HiKey reference platform)
+allow teed_app activity_service:service_manager find;
+allow teed_app connectivity_service:service_manager find;
+allow teed_app display_service:service_manager find;
+allow teed_app network_management_service:service_manager find;
+allow teed_app notification_service:service_manager find;
+
+#ExySP: S.LSI add
+allow teed_app system_app_data_file:dir { getattr search };

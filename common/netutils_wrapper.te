@@ -1,0 +1,6 @@
+allow netutils_wrapper pktrouter_device:chr_file { read write getattr open ioctl };
+allow netutils_wrapper node:rawip_socket node_bind;
+allow netutils_wrapper self:capability { net_raw net_admin };
+allow netutils_wrapper self:packet_socket { bind create read write getattr shutdown};
+allow netutils_wrapper node:udp_socket node_bind;
+allow netutils_wrapper port:udp_socket name_bind;

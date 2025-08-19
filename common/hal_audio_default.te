@@ -1,0 +1,14 @@
+get_prop(hal_audio_default, vendor_config_default_prop);
+set_prop(hal_audio_default, vendor_config_default_prop);
+
+get_prop(hal_audio_default, vendor_ro_config_default_prop);
+set_prop(hal_audio_default, vendor_ro_config_default_prop);
+
+allow hal_audio_default rild:unix_stream_socket connectto;
+allow hal_audio_default hal_exynos_rild_hwservice:hwservice_manager find;
+
+allow hal_audio_default sysfs:file {read open};
+allow hal_audio_default vendor_log_file:dir search;
+allow hal_audio_default vendor_abox_log_file:dir {search open read write add_name};
+allow hal_audio_default vendor_abox_log_file:file {create open write};
+allow hal_audio_default vendor_abox_debugfs:file read;

@@ -1,0 +1,13 @@
+# from Trustonic
+# Trustonic TEE Registry HAL
+
+# HAL client can communicate with the server via binder
+binder_call(hal_teeregistry_client, hal_teeregistry_server)
+# HAL server can communicate with the client via binder
+binder_call(hal_teeregistry_server, hal_teeregistry_client)
+
+# HAL server can register itself as implementing the TEE Registry HAL
+add_hwservice(hal_teeregistry_server, hal_teeregistry_hwservice)
+# HAL client can request TEE Registry HAL service
+allow hal_teeregistry_client hal_teeregistry_hwservice:hwservice_manager find;
+

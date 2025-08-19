@@ -1,0 +1,6 @@
+type vendor_test_app, domain;
+app_domain(vendor_test_app);
+
+userdebug_or_eng(`
+    binder_use(vendor_test_app);
+')

@@ -1,0 +1,16 @@
+allow netd kernel:system module_request;
+allow netd proc_net:file create;
+allow netd self:capability sys_module;
+allow netd shell:fifo_file write;
+allow netd system_file:dir { add_name };
+allow netd untrusted_app:icmp_socket { read write setopt getopt };
+allow netd pktrouter_device:chr_file { read write getattr open ioctl };
+
+allow netd node:rawip_socket node_bind;
+allow netd self:capability { net_raw net_admin };
+allow netd self:packet_socket { bind create read write getattr shutdown};
+
+get_prop(netd, vendor_rild_prop);
+
+allow netd self:capability sys_admin;
+

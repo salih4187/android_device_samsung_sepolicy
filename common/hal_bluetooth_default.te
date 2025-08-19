@@ -1,0 +1,4 @@
+allow hal_bluetooth_default efs_file:dir search;
+allow hal_bluetooth_default efs_file:file { getattr open read };
+allow hal_bluetooth_default radio_device:chr_file rw_file_perms;
+allow hal_bluetooth_default sysfs:file { setattr write };

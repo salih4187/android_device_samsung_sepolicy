@@ -1,0 +1,7 @@
+allow hal_gatekeeper_default apk_data_file:file { write read };
+allow hal_gatekeeper_default mobicore_data_registry_file:file { read getattr open };
+allow hal_gatekeeper_default mobicore_user_device:chr_file { read write ioctl open };
+allow hal_gatekeeper_default mobicore_user_device:file ioctl;
+allow hal_gatekeeper_default vendor_gk_data_file:file create_file_perms;
+allow hal_gatekeeper_default vendor_gk_data_file:dir { write search add_name };
+allow hal_gatekeeper_default { mnt_vendor_file vendor_data_file persist_file}:dir search;

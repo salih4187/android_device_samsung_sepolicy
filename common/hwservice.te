@@ -1,0 +1,30 @@
+type hal_vendor_telephony_hwservice, hwservice_manager_type;
+type hal_vendor_surfaceflinger_hwservice, hwservice_manager_type;
+
+type hal_vendor_epic_hwservice, hwservice_manager_type;
+
+# dmd servcie
+type hal_exynos_dmd_hwservice, hwservice_manager_type;
+
+# rild service
+type hal_exynos_rild_hwservice, hwservice_manager_type;
+
+# sced service
+type hal_exynos_sced_hwservice, hwservice_manager_type;
+
+# wlbt auto recovery
+type hal_wlbt_hwservice, hwservice_manager_type;
+
+#From Trustonic
+#Trustonic TEE HAL and TEE Registry HAL need to be declared as HW services
+type hal_tee_hwservice, hwservice_manager_type;
+type hal_teeregistry_hwservice, hwservice_manager_type;
+
+# OFI service
+type hal_ofi_hwservice, hwservice_manager_type;
+
+# Eden service
+type hal_vendor_eden_runtime_hwservice, hwservice_manager_type;
+
+# exynosdisplayfeature
+type hal_vendor_exynosdisplayfeature_hwservice, hwservice_manager_type;

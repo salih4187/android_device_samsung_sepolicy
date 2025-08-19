@@ -1,0 +1,17 @@
+type pktrouter, domain, coredomain;
+type pktrouter_exec, exec_type, file_type, system_file_type;
+
+init_daemon_domain(pktrouter);
+net_domain(pktrouter);
+
+allow pktrouter fs_bpf:dir search;
+allow pktrouter fs_bpf:file { read write };
+
+allow pktrouter node:rawip_socket node_bind;
+
+allow pktrouter pktrouter_device:chr_file { read write getattr open ioctl };
+allow pktrouter self:capability { net_raw net_admin };
+allow pktrouter self:netlink_route_socket nlmsg_write;
+allow pktrouter self:packet_socket { bind create read write getattr shutdown};
+
+get_prop(pktrouter, vendor_ims_prop);

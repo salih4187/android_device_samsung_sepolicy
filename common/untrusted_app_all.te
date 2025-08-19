@@ -1,0 +1,3 @@
+# from Trustonic
+# Any application can use the TEE service
+allow untrusted_app_all tee_service:service_manager find;

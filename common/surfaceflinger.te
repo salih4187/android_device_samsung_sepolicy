@@ -1,0 +1,7 @@
+allow surfaceflinger hal_vendor_hwcservice_default:binder call;
+allow surfaceflinger hal_vendor_surfaceflinger_hwservice:hwservice_manager find;
+allow surfaceflinger mediacodec:binder call;
+
+# for exynosdisplayfeature
+allow surfaceflinger hal_vendor_exynosdisplayfeature_default:binder call;
+allow surfaceflinger hal_vendor_exynosdisplayfeature_hwservice:hwservice_manager find;

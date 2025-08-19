@@ -1,0 +1,31 @@
+type gpsd, domain;
+type gpsd_exec, exec_type, vendor_file_type, file_type;
+init_daemon_domain(gpsd);
+
+wakelock_use(gpsd);
+
+# Allow a base set of permissions required for network access.
+net_domain(gpsd);
+
+get_prop(gpsd, hwservicemanager_prop);
+set_prop(gpsd, hwservicemanager_prop);
+get_prop(gpsd, exported3_radio_prop);
+set_prop(gpsd, vendor_gnss_prop);
+get_prop(gpsd, vendor_gnss_prop);
+
+allow gpsd vendor_gnss_prop:file { read getattr open map };
+
+allow gpsd vendor_gnss_device:chr_file rw_file_perms;
+allow gpsd sysfs:file r_file_perms;
+allow gpsd system_file:dir r_dir_perms;
+#allow gpsd system_file:file r_file_perms;
+allow gpsd vendor_gps_file:dir create_dir_perms;
+allow gpsd vendor_gps_file:file create_file_perms;
+allow gpsd vendor_gps_log_file:dir create_dir_perms;
+allow gpsd vendor_gps_log_file:file create_file_perms;
+allow gpsd vendor_data_file:file create_file_perms;
+allow gpsd vendor_data_file:file rw_file_perms;
+allow gpsd hwservicemanager:binder { call transfer };
+allow gpsd hal_exynos_rild_hwservice:hwservice_manager find;
+allow gpsd rild:binder transfer;
+allow gpsd self:capability { net_raw };

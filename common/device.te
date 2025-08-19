@@ -1,0 +1,28 @@
+# Block Devices
+type efs_block_device, dev_type;
+type fat_block_device, dev_type;
+type modem_block_device, dev_type;
+type persist_block_device, dev_type;
+type vendor_block_device, dev_type;
+type slotinfo_block_device, dev_type;
+type dtbo_block_device, dev_type;
+type mmc_block_device, dev_type;
+type scsi_block_device, dev_type;
+
+# Exynos devices
+type vendor_m2m1shot_device, dev_type;
+type vendor_mscl_device, dev_type;
+type vendor_gnss_device, dev_type;
+type dit_device, dev_type;
+type vendor_nanohub_device, dev_type;
+type vendor_secmem_device, dev_type;
+type vendor_wlbtd_device, dev_type;
+type pktrouter_device, dev_type;
+type vendor_nfc_device, dev_type;
+type vendor_fm_device, dev_type;
+type vendor_vipx_device, dev_type;
+type vendor_dsp_device, dev_type;
+### slsi wlbt udilog
+type vendor_wlbt_udi_device, dev_type;
+### slsi wlbt udilog
+type vendor_npu_device, dev_type;

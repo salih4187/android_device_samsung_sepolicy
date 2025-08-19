@@ -1,0 +1,28 @@
+type sced, domain;
+type sced_exec, exec_type, vendor_file_type, file_type;
+init_daemon_domain(sced);
+
+get_prop(sced, hwservicemanager_prop);
+set_prop(sced, hwservicemanager_prop);
+
+allow sced vendor_telephony_log_file:dir create_dir_perms;
+allow sced vendor_telephony_log_file:file create_file_perms;
+allow sced vendor_telephony_app:process signal;
+allow sced logd:unix_stream_socket connectto;
+allow sced logdr_socket:sock_file write;
+allow sced self:capability { kill setuid sys_nice setgid net_raw };
+allow sced self:packet_socket { read getopt create setopt };
+#allow sced system_file:file execute_no_trans;
+
+allow sced hidl_base_hwservice:hwservice_manager add;
+allow sced hwservicemanager:binder transfer;
+allow sced vendor_data_file:dir { write read open add_name };
+allow sced vendor_data_file:file { read write create open setattr };
+allow sced vendor_shell_exec:file execute_no_trans;
+allow sced vendor_telephony_app:binder call;
+
+# for hal service
+allow sced hal_exynos_dmd_hwservice:hwservice_manager add;
+allow sced hidl_base_hwservice:hwservice_manager add;
+allow sced hwservicemanager:binder { call transfer };
+

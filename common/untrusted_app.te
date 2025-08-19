@@ -1,0 +1,3 @@
+#============= untrusted_app ==============
+allow untrusted_app self:icmp_socket { write read create setopt getattr getopt connect };
+

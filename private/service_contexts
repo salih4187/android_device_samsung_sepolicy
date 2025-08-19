@@ -1,0 +1,9 @@
+exynos_display       u:object_r:exynos_display_service:s0
+telephony.oem        u:object_r:radio_service:s0
+motoexttelephony     u:object_r:radio_service:s0
+epic                                      u:object_r:epic_service:s0
+
+#From Trustonic
+#Declaring which system interface is implemented by Trustonic TeeService
+vendor.trustonic.teeservice.ITeeService    u:object_r:tee_service:s0
+vendor.trustonic.teeregistryservice.ITeeRegistryService    u:object_r:teeregistry_service:s0
